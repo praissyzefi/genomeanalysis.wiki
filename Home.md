@@ -5,8 +5,8 @@ The goal of the project is to carry out the annotation of genomes to identify me
 ## ANALYSES
 The primary analyses used in the paper are 
 1)Sequencing DNA and RNA from samples using Illumina sequencing 
-2)Metagenome assembly
-3)Trimming and Binning of reads
+2)Trimming and Binning of reads
+3)Metagenome assembly
 4)Quality check of assembly and bins 
 5)Annotation 
 6)Determination of phylogeny of bins 
@@ -31,9 +31,9 @@ The primary analyses used in the paper are
 |Steps |Day | Metagenomics | Steps|
 |---|---|---|---|
 |1|29/03| Project Plan | - |  
-|2|| Metagenome assembly |  |
-|3|| Binning |  |
-|4|| Quality control of reads + binning assessment |  |
+|2|| Quality control of reads |  |
+|3|| Trimming and binning|  |
+|4|| Metagenome assembly |  |
 |5|| Annotation | |
 |6|| Mapping/ Alignment |  |
 |7|| Phylogenetic analysis | |
@@ -42,7 +42,7 @@ The primary analyses used in the paper are
 ## PROCEDURE 
 Due to the enormity of the data given, we use a subset of it. About 6 samples were obtained from hypoxic and oxic environments of the Gulf region. In these samples, we consider the Dissolved O2 concentration as the most important criterion based on which we look at the differences between the samples obtained in these regions.
 In the original study, metagenomic binning recovered 20 genomes from 7 previously uncultivated lineages:
-*MGII
+"*"MGII
 *SAR406
 *SAR202
 *Parcubacteria
