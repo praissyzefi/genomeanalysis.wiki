@@ -1,20 +1,20 @@
-AIM 
-The project is based on the article “Metabolic roles of uncultivated Bacterioplankton Lineages in the Northern Guld of Mexico ‘ Dead Zone’” which was published on September 12th 2017. It focuses on the ‘dead zones’ which are basically …. In the continental shelf of the northern Guld of Mexico. 
-The goal…
-ANALYSES
-The main analyses used in the paper are 
-	Sequencing DNA and RNA from samples using Illumina sequencing 
-	Trimming and Binning of reads
-	Quality check of assembly and bins 
-	Metagenome assembly
-	Annotation 
-	Determination of phylogeny of bins 
-	Taxonomic assignments of reads 
-	Analysis of expression levels of factors 
+# AIM 
+The project is based on the article “Metabolic roles of uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico ‘ Dead Zone’” published on September 12th, 2017. It focuses on the ‘dead zones’ which are essentially the regions where there is a reduced eukaryotic microbiota: shrimp, fish, etc. Here, we focus on the Gulf of Mexico to extract samples that can be differentiated based on the DO ( dissolved O2 concentration). 
+The goal of the project is to carry out the annotation of genomes to identify metabolic pathways in Carbon, Nitrogen, and Sulfur cycles and energy production in the microbial communities under study. This is done using the KEGG pathway assignments and transporter predictions.
 
-METHODS AND SOFTWARE USED ( and their respective working time )
+## ANALYSES
+The primary analyses used in the paper are 
+1)Sequencing DNA and RNA from samples using Illumina sequencing 
+2)Metagenome assembly
+3)Trimming and Binning of reads
+4)Quality check of assembly and bins 
+5)Annotation 
+6)Determination of phylogeny of bins 
+7)Taxonomic assignments of reads 
+8)Analysis of expression levels of factors 
 
-| ANALYSIS STEP	| SOFTWARE USED | 	INPUT DATA FORMAT | APPROXIMATE RUNNING TIME |
+## METHODS AND SOFTWARE USED 
+| ANALYSIS STEP	| SOFTWARE USED | INPUT DATA FORMAT | APPROXIMATE RUNNING TIME |
 |------------|----------|--------|---------|
 |Sequencing DNA and RNA (separately)|Illumina sequencing|Purified DNA and RNA 	|   |
 |Quality control of the reads |	FastQC	| FASTQ	| ~ 15 min|
@@ -27,16 +27,50 @@ METHODS AND SOFTWARE USED ( and their respective working time )
 |Mapping/ alignment |BWA |FASTA / FASTQ| ~ 4 – 6 hours|
 |Read counting	|HTSeq|	Aligned reads| -|
 
-TIME FRAME OF THE PROJECT ( will be updated as we work on the project )
+## TIMELINE OF THE PROJECT 
+|Steps |Day | Metagenomics | Steps|
+|---|---|---|---|
+|1|29/03| Project Plan | - |  
+|2|| Metagenome assembly |  |
+|3|| Binning |  |
+|4|| Quality control of reads + binning assessment |  |
+|5|| Annotation | |
+|6|| Mapping/ Alignment |  |
+|7|| Phylogenetic analysis | |
+|8|| Read counting | |
 
-|Day | Metagenomics | Steps|
-|-- | -- | --|
-|29/03| Project Plan | - |  
-|| Quality control of reads |  |
-|| Binning |  |
-|| Metagenome assembbly| |
-|| Quality control of reads + binning assessment |  |
-|| Mapping/ Alignment |  |
-|| Phylogenetic analysis | |
-|| Read counting | |
+## PROCEDURE 
+Due to the enormity of the data given, we use a subset of it. About 6 samples were obtained from hypoxic and oxic environments of the Gulf region. In these samples, we consider the Dissolved O2 concentration as the most important criterion based on which we look at the differences between the samples obtained in these regions.
+In the original study, metagenomic binning recovered 20 genomes from 7 previously uncultivated lineages:
+*MGII
+*SAR406
+*SAR202
+*Parcubacteria
+*Peregrinibacteria
+*PAUC34F
+*ACD39
 
+## DATA ORGANIZATION 
+This is the github organization of files to be followed while working on the project 
+genome_analysis_paper_4
+├── analyses
+│   ├── 1_assembly
+│   │── 2_reads_quality_control      
+│   │── 3_binning
+│   │── 4_assembly_evaluation
+│   └── 5_read_counting
+│       
+├── code
+│   ├── 1_trimmomatic
+│   ├── 2_fastqc
+│   ├── 3_fastqc
+│   ├── 4_megahit
+│   ├── 5_metabah
+│   ├── 6_metaquast
+│   ├── 7_checkm
+│   ├── 8_prokka
+│   ├── 9_BWA
+│   └── 10_phylophlan
+├── images
+└── data
+ 
