@@ -27,3 +27,16 @@ METHODS AND SOFTWARE USED ( and their respective working time )
 |Mapping/ alignment |BWA |FASTA / FASTQ| ~ 4 – 6 hours|
 |Read counting	|HTSeq|	Aligned reads| -|
 
+TIME FRAME OF THE PROJECT ( will be updated as we work on the project )
+
+|Day | Metagenomics | Steps|
+|-- | -- | --|
+|29/03| Project Plan | - |  
+|| Quality control of reads |  |
+|| Binning |  |
+|| Metagenome assembbly| |
+|| Quality control of reads + binning assessment |  |
+|| Mapping/ Alignment |  |
+|| Phylogenetic analysis | |
+|| Read counting | |
+
