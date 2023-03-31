@@ -27,17 +27,17 @@ The primary analyses used in the paper are
 |Read counting	|HTSeq|	Aligned reads| -|
 
 ## TIMELINE OF THE PROJECT 
-|Steps |Day | Metagenomics | Steps|
-|---|---|---|---|
-|1|29/03| Project Plan | - |  
-|2|| Quality control of reads |  |
-|3|| Trimming and binning|  |
-|4|| Quality check of the bins | |
-|4|| Metagenome assembly |  |
-|5|| Annotation | |
-|6|| Mapping/ Alignment |  |
-|7|| Phylogenetic analysis | |
-|8|| Read counting | |
+|Steps |Day | Metagenomics |
+|---|---|---|
+|1|29/03| Project Plan | 
+|2|01/03| Quality control of reads |
+|3|08/03| Trimming and binning|
+|4|10/03| Quality check of the bins |
+|5|15/03| Metagenome assembly | 
+|6|19/03| Annotation | 
+|7|22/03| Mapping/ Alignment |  
+|8|26/03| Phylogenetic analysis | 
+|9|26//03| Read counting | 
 
 ## PROCEDURE 
 Due to the enormity of the data given, we use a subset of it. About 6 samples were obtained from hypoxic and oxic environments of the Gulf region. In these samples, we consider the Dissolved O2 concentration as the most important criterion based on which we look at the differences between the samples obtained in these regions.
