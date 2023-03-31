@@ -1,6 +1,6 @@
 # AIM 
 The project is based on the article “Metabolic roles of uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico ‘ Dead Zone’” published on September 12th, 2017. It focuses on the ‘dead zones’ which are essentially the regions where there is a reduced eukaryotic microbiota: shrimp, fish, etc. Here, we focus on the Gulf of Mexico to extract samples that can be differentiated based on the DO ( dissolved O2 concentration). 
-The goal of the project is to carry out the annotation of genomes to identify metabolic pathways in Carbon, Nitrogen, and Sulfur cycles and energy production in the microbial communities under study. This is done using the KEGG pathway assignments and transporter predictions.
+The goal of the project is to carry out the annotation of genomes to identify metabolic pathways in Carbon, Nitrogen, and Sulfur cycles and energy production in the microbial communities under study. 
 
 ## ANALYSES
 The primary analyses used in the paper are 
@@ -10,8 +10,7 @@ The primary analyses used in the paper are
 - 4)Quality check of assembly and bins 
 - 5)Annotation 
 - 6)Determination of phylogeny of bins 
-- 7)Taxonomic assignments of reads 
-- 8)Analysis of expression levels of factors 
+- 7)Analysis of expression levels of factors 
 
 ## METHODS AND SOFTWARE USED 
 | ANALYSIS STEP	| SOFTWARE USED | INPUT DATA FORMAT | APPROXIMATE RUNNING TIME |
@@ -33,6 +32,7 @@ The primary analyses used in the paper are
 |1|29/03| Project Plan | - |  
 |2|| Quality control of reads |  |
 |3|| Trimming and binning|  |
+|4|| Quality check of the bins | |
 |4|| Metagenome assembly |  |
 |5|| Annotation | |
 |6|| Mapping/ Alignment |  |
