@@ -19,8 +19,8 @@ The primary analyses used in the paper are
 |Quality control of the reads |	FastQC	| FASTQ	| ~ 15 min|
 |Trimming of reads (DNA)	| Trimmomatic | - | - |	
 |Quality check |	CheckM| FASTA| 	~ 2 hours |
-|Binning of reads |Metabat|FASTA	|~ < 30 min|  
 |Metagenome assembly| Megahit	| FASTQ|~ 6 hours|
+|Binning of reads |Metabat|FASTA	|~ < 30 min|  
 |Annotation |Prokka|FASTA|~ 1 hour|
 |Phylogenetic analysis of bins|PhyloPhlan|Genome file + Fasta file|~ 6 hours|
 |Mapping/ alignment |BWA |FASTA / FASTQ| ~ 4 – 6 hours|
