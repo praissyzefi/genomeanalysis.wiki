@@ -74,3 +74,7 @@ genome_analysis_paper_4
 - ├── images
 - └── data
  
+
+
+#EXTRA INFO 
+after running MetaBAT, we got 6 bins that were formed after running it as a batch process. In order to increase the significance of our results, we could maybe try running it on the command line with the depth.txt file which gives the coverage information. (https://bitbucket.org/berkeleylab/metabat/wiki/Home) 
