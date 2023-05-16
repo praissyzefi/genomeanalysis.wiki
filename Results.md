@@ -41,4 +41,152 @@ SLIDINGWINDOW: takes a sliding window approach to trimming; starts by scanning a
 
 # Genome and Metagenome Assembly
 
+1. What information can you get from the plots and reports given by the assembler (if you get any)?
+Megahit gives the final contigs in a FASTA format, no plots or reports.
+We get the statistics as:
+
+2. What intermediate steps generate informative output about the assembly?
+The folder "done" gives some information about the statistics of the contigs obtained. 
+
+2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
+
+( mentioned above ^ )
+
+3. How many contigs do you expect? How many do you obtain?
+CHECK 
+
+4. What is the difference between a ‘contig’ and a ‘unitig’?
+A contig is a maximum set of reads in a layout that in aggregate cover a contiguous interval.
+An Unitig is a uniquely assembled subset of overlapping fragments that have no competing choices in terms of internal overlaps.
+
+5. What is the difference between a ‘contig’ and a ‘scaffold’?
+A scaffold is a maximum set of contigs in a layout that are connected together by mate-links.
+
+6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+CHECKKKKK 
+k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. Knowing that in the paper they chose a minimum size of k-mer of 65 and a maximum size of k-mer of 105, I chose the same for my assembly.
+
+7. Some assemblers can include a read-correction step before doing the assembly.
+
+8. What is this step doing?
+
+9. How different do different assemblers perform for the same data?
+
+10. Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+
+
+# Assembly Evaluation
+
+1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
+N50; means 50% of the assembly is contained in contigs or scaffolds equal to or larger than this value.
+N75 and N90; 75% and 90% of the assembly contained in the contigs/scaffolds.  
+If there is a smaller value of N50; we get a higher quality of the assembly since we want a small number of contigs
+
+2. How does your assembly compare with the reference assembly? What can have caused the differences?
+CHECK
+
+3. Why do you think your assembly is better/worse than the public one?
+CHECK
+
+4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
+a)Is this expected?
+expected result; less number of contigs that map with the reference genome since we use loosely cultivated data. Highly likely that most of our genomes might not even be present in public databases
+- Does that mean your assembly is bad? Why?
+This doesn't necessarily mean that assembly is bad. Maybe it could be less accurate/precise since the reads arent easily identifiable.
+
+# Binning
+
+1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
+contig coverage = number of overlapping reads for each base in a single contig. 
+high coverage; gives high quality of the bin
+
+tetranucleotide frequency = number of times a tetranucleotid appears in a single read 
+high frequency ( number of times a tetranucleotide appears); gives information on whether or not 2 contigs come from same or different organism
+
+2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
+
+3. Do the numbers add up? Is this expected? What does it mean?
+
+# Binning evaluation
+1. How does CheckM estimate the completeness of your genomes? And the
+contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
+By definition, completeness is "an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single-copy genes, that should only be there once."
+
+CheckM uses marker genes specific to a genome to get the completeness and the contamination 
+
+2. What is the difference between the estimates of “contamination” and
+“heterogeneity”?
+Genome contamination = number of multicopy marker genes identified in each marker set 
+Contamination = resulting from multiple strains or closely related species being binned into a single putative genome. calculated by examining the amino acid identity between multicopy marker genes. 
+
+3. How precise are the taxonomic ID’s you initially got?
+CHECK 
+Difficult to say since we got low number of bins and that too of low quality 
+
+4. Is it useful to have a rough ID of your assembled genome? Why?
+CHECK
+
+# Annotation 
+1. What types of features are detected by the software? Which ones are more reliable a prior ones?
+contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region
+CHECK
+
+2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+CHECK
+
+3. Why is it more difficult to do the functional annotation in eukaryotic genomes?
+Due to alternative splicing in eukaryotic genomes 
+A single might code for different proteins making it difficult to detect genes 
+
+4. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+steps : 
+can control e-value parameter
+use another database 
+analyse manually hypothetical protein 
+CHECK
+
+5. How can you evaluate the quality of the obtained functional annotation?
+
+
+6. How comparable are the results obtained from two different structural annotation software?
+
+#Mapping 
+What percentage of your reads map back to your contigs? Why do you think that
+is?
+- What potential issues can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?
+- What percentage of reads map to genes?
+- How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?
+- What do you interpret from your read coverage differences across the genome?
+- Do you see big differences between replicates?
+
+# Post Mapping analysis 
+To think about:
+- What is the structure of a SAM file, and how does it relate to a BAM file?
+- What is the structure of vcf and bcf files?
+- How many SNPs and INDELs do you get?
+- How is the quality of those variants?
+- What is the difference between the variant quality, the mapping quality and the
+fastq quality?
+- How are these variantes distributed along the genome?
+
+#Read Counting
+What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?
+- In the metagenomics project, the data doesn’t offer enough statistical power for a
+differential expression analysis. Why not? What can you still tell from the data only
+from the read counts?
+
+
+#Phylophlan
+- How precise are the taxonomic ID’s you got?
+- How could you improve them?
+- What are the implications of erroneous IDs to the analyses?
+
+
+
+
 
