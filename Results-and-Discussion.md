@@ -1,7 +1,13 @@
 # Reads Quality Control
 1. What is the structure of a FASTQ file?
-add example from script
-
+example: 
+````
+$ zcat /proj/g2020008/4_Thrash_2017/RNA_untrimmed/SRR4342137.1.fastq.gz | head -n 4
+@SRR4342137.1/1 MADRID:252:C5PKHACXX:7:1101:1450:2229 length=101
+GTGANTTGACATGTTGGTATTGTTTCTTCTATGTGAAGAAAGGTCTAGAAGGTGCTTACATGTATGAACCAGATCATACTCAAATCAGAGGAATGATGAAA
++SRR4342137.1/1 MADRID:252:C5PKHACXX:7:1101:1450:2229 length=101
+@@@D#2=BFHFGHAFHI?FHHIIEIIIIIIIIFFHIIGEHHGGBDGHIGIII?FFHHIIIII>FHGIIIIIIIHIGHHHGHHHFFFFDEEC@ACCCCCECC
+````
 Each file has 4 lines per sequence/4 "fields"
 The first line begins with an "@" and is followed by the name of the sequence. 
 The second line is the sequence itself.
@@ -14,7 +20,9 @@ For each letter in the sequence in the second line, there is a symbol in the fou
 
 3. How is the quality of your data?
 FastQC mean quality scores 
-CHECKKKKKK + IMAGES
+
+check: 
+
 We can note here that the trimmed DNA has quite good quality of reads, however untrimmed RNA has several reads with poor quality (represented in red in the plot). This is why trimming the RNA had to be done (using Trimmomatic) in order to increase the quality of the reads. And it was successful, when looking at the plot for trimmed RNA, the remaining reads are of much better quality.
 
 FastQC status check: We can see here that there are several issues in the data, for example the trimmed DNA has poor per sequence GC content and the untrimmed RNA has also a lot of problems but they were seemingly solved when we trimmed the RNA.
@@ -27,21 +35,13 @@ Since this graph doesn't exactly follow a normal distribution, it may be an effe
 1. How many reads have been discarded after trimming?
 
 
-| Content Cell  |SRR4342137 | SRR4342139 |
+|               |SRR4342137 | SRR4342139 |
 |-------------- |------------- | ------------- |
 | Input Read Pairs |1304686  | 1213040  |
 | Both Surviving |834308 (63.95%)   | 700394 (57.74%)  |
 | Forward Only Surviving  | 226067 (17.33%)|  192292 (15.85%)  |
 | Reverse Only Surviving |  6193 (0.47%) | 4582 (0.38%)  |
 | Dropped | 238118 (18.25%)| 315772 (26.03%) |
-
-
-RNA:
-SRR4342137
-Input Read Pairs: 1304686 Both Surviving: 834308 (63.95%) Forward Only Surviving: 226067 (17.33%) Reverse Only Surviving: 6193 (0.47%) Dropped: 238118 (18.25%)
-
-SRR4342139
-Input Read Pairs: 1213040 Both Surviving: 700394 (57.74%) Forward Only Surviving: 192292 (15.85%) Reverse Only Surviving: 4582 (0.38%) Dropped: 315772 (26.03%)
 
 
 2. How can this affect your future analyses and results?
@@ -64,13 +64,14 @@ We get the statistics as:
 
 2. What intermediate steps generate informative output about the assembly?
 The folder "done" gives some information about the statistics of the contigs obtained. 
-
+````
 2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
-
+````
 ( mentioned above ^ )
 
 3. How many contigs do you expect? How many do you obtain?
 
+````
 2023-04-18 15:10:18 - Start assembly. Number of CPU threads 16
 2023-04-18 15:10:18 - k list: 21
 2023-04-18 15:10:18 - Memory used: 121485448396
@@ -79,7 +80,7 @@ The folder "done" gives some information about the statistics of the contigs obt
 2023-04-18 21:18:38 - Merging to output final contigs
 2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
 2023-04-18 21:18:52 - ALL DONE. Time elapsed: 22460.503884 seconds
-
+````
 
 4. What is the difference between a ‘contig’ and a ‘unitig’?
 A contig is a maximum set of reads in a layout that in aggregate cover a contiguous interval.
@@ -90,7 +91,7 @@ A scaffold is a maximum set of contigs in a layout that are connected together b
 
 6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
 CHECKKKKK 
-k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. Knowing that in the paper they chose a minimum size of k-mer of 65 and a maximum size of k-mer of 105, I chose the same for my assembly.
+k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. 
 
 7. Some assemblers can include a read-correction step before doing the assembly.
 
@@ -106,6 +107,30 @@ checked using this
 No 
 
 # Assembly Evaluation
+
+| | final.contigs|
+|--------|-------|
+|# contigs(>= 0 bp) |1124397|
+|# contigs (>= 1000 bp) |25199|
+|# contigs (>= 5000 bp) |61|
+|# contigs (>= 10000 bp) |0|
+|# contigs (>= 25000 bp) |0|
+|# contigs (>= 50000 bp) |0|
+|Total length (>= 0 bp) |400342908|
+|Total length (>= 1000 bp) |36607889|
+|Total length (>= 5000 bp) |364298|
+|Total length (>= 10000 bp) |0|
+|Total length (>= 25000 bp) |0|
+|Total length (>= 50000 bp) |0|
+|# contigs |154533|
+|Largest contig |9147|
+|Total length |121709618|
+|GC (%) |51.16|
+|N50 |762|
+|N75 |600|
+|L50 |53302|
+|L75 |98685|
+|# N's per 100 kbp |0.00|
 
 1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 
@@ -126,16 +151,17 @@ expected result; less number of contigs that map with the reference genome since
 This doesn't necessarily mean that assembly is bad. Maybe it could be less accurate/precise since the reads arent easily identifiable.
 
 # Binning
-
+````
 METABAT OUT: MetaBAT 2 (v2.12.1) using minContig 2500, minCV 1.0, minCVSum 1.0, maxP 95%, minS 60, and maxEdges 200.
 6 bins (2474518 bases in total) formed. 
+````
 
 1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
 contig coverage = number of overlapping reads for each base in a single contig. 
 high coverage; gives high quality of the bin
 
-tetranucleotide frequency = number of times a tetranucleotid appears in a single read 
-high frequency ( number of times a tetranucleotide appears); gives information on whether or not 2 contigs come from same or different organism
+tetranucleotide frequency = number of times a tetranucleotide appears in a single read 
+high frequency ( number of times a tetranucleotide appears); gives information on whether or not 2 contigs come from the same or different organism
 
 2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
 
@@ -155,13 +181,13 @@ Contamination = resulting from multiple strains or closely related species being
 
 3. How precise are the taxonomic ID’s you initially got?
 CHECK 
-Difficult to say since we got low number of bins and that too of low quality 
+Difficult to say since we got a low number of bins and that too of low quality 
 
 4. Is it useful to have a rough ID of your assembled genome? Why?
 CHECK
 
 # Annotation 
-1. What types of features are detected by the software? Which ones are more reliable a prior ones?
+1. What types of features are detected by the software? Which ones are more reliable prior ones?
 contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region
 CHECK
 
@@ -176,13 +202,17 @@ A single might code for different proteins making it difficult to detect genes
 steps : 
 can control e-value parameter
 use another database 
-analyse manually hypothetical protein 
-CHECK
+analyze manually hypothetical protein 
+
 
 5. How can you evaluate the quality of the obtained functional annotation?
+- compare it to the one of another software in order to cross the results and estimate how reliable they are
+- could also check the e-value of the proteins found. Generally have lower e-value, because they belong to a genome that is not yet referenced.
 
 
 6. How comparable are the results obtained from two different structural annotation software?
+This method is usually useful when there is a "reference genome" ( outgroup) present.
+Since we don't have that in our case, we cant say that one was better than the other.
 
 #Mapping 
 What percentage of your reads map back to your contigs? Why do you think that
@@ -198,27 +228,33 @@ relate to the type of sequencing data you are mapping?
 
 # Post Mapping analysis 
 To think about:
-- What is the structure of a SAM file, and how does it relate to a BAM file?
-- What is the structure of vcf and bcf files?
-- How many SNPs and INDELs do you get?
-- How is the quality of those variants?
-- What is the difference between the variant quality, the mapping quality and the
-fastq quality?
-- How are these variantes distributed along the genome?
+1. What is the structure of a SAM file, and how does it relate to a BAM file?
+SAM file - text file containing information about an alignment.
+BAM file - binary equivalent of a SAM file is a Binary Alignment Map (BAM) file -  stores the same data in a compressed binary representation
+
+2. What is the structure of vcf and bcf files?
+
+3. How many SNPs and INDELs do you get?
+4. How is the quality of those variants?
+5. What is the difference between the variant quality, the mapping quality, and the fastq quality?
+6. How are these variants distributed along the genome?
 
 #Read Counting
-What is the distribution of the counts per gene? Are most genes expressed? How
+1. What is the distribution of the counts per gene? Are most genes expressed? How
 many counts would indicate that a gene is expressed?
-- In the metagenomics project, the data doesn’t offer enough statistical power for a
-differential expression analysis. Why not? What can you still tell from the data only
-from the read counts?
+
+2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+The paper highlights that evaluation of the relative expression can be done but differential expression analysis is not possible due to statistical power. reason: lack of sequencing depth. Read counts give the relative expression of genes.
+
 
 
 #Phylophlan
-- How precise are the taxonomic ID’s you got?
-- How could you improve them?
-- What are the implications of erroneous IDs to the analyses?
-
+1. How precise are the taxonomic ID’s you got?
+the taxonomic ID's are generally more precise
+2. How could you improve them?
+Do like a homology search to see if the ID's we have match with those in other databases
+3. What are the implications of erroneous IDs to the analyses?
+Erroneous IDs causes us to end up with wrong conclusions about organisms that might not even belong to a particular environment.
 
 
 
