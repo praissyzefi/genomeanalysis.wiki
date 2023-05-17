@@ -25,7 +25,14 @@ Since this graph doesn't exactly follow a normal distribution, it may be an effe
 
 # Reads Preprocessing
 1. How many reads have been discarded after trimming?
-CHECK + TABLE
+
+RNA:
+SRR4342137
+Input Read Pairs: 1304686 Both Surviving: 834308 (63.95%) Forward Only Surviving: 226067 (17.33%) Reverse Only Surviving: 6193 (0.47%) Dropped: 238118 (18.25%)
+
+SRR4342139
+Input Read Pairs: 1213040 Both Surviving: 700394 (57.74%) Forward Only Surviving: 192292 (15.85%) Reverse Only Surviving: 4582 (0.38%) Dropped: 315772 (26.03%)
+
 
 2. How can this affect your future analyses and results?
 Trimming the reads essentially decreases the total number of reads present --> this reduces the coverage however increasing the quality of the data. Therefore, it improves the quality of mapping.
