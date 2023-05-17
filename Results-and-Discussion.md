@@ -26,6 +26,16 @@ Since this graph doesn't exactly follow a normal distribution, it may be an effe
 # Reads Preprocessing
 1. How many reads have been discarded after trimming?
 
+
+| Content Cell  |SRR4342137 | SRR4342139 |
+|-------------- |------------- | ------------- |
+| Input Read Pairs |1304686  | 1213040  |
+| Both Surviving |834308 (63.95%)   | 700394 (57.74%)  |
+| Forward Only Surviving  | 226067 (17.33%)|  192292 (15.85%)  |
+| Reverse Only Surviving |  6193 (0.47%) | 4582 (0.38%)  |
+| Dropped | 238118 (18.25%)| 315772 (26.03%) |
+
+
 RNA:
 SRR4342137
 Input Read Pairs: 1304686 Both Surviving: 834308 (63.95%) Forward Only Surviving: 226067 (17.33%) Reverse Only Surviving: 6193 (0.47%) Dropped: 238118 (18.25%)
@@ -89,7 +99,11 @@ k-mers are all the sub-chains of k length contained in a character chain. The be
 9. How different do different assemblers perform for the same data?
 
 10. Can you see any other letter apart from AGTC in your assembly? If so, what are those?
-
+````
+cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
+````
+checked using this 
+No 
 
 # Assembly Evaluation
 
@@ -112,6 +126,9 @@ expected result; less number of contigs that map with the reference genome since
 This doesn't necessarily mean that assembly is bad. Maybe it could be less accurate/precise since the reads arent easily identifiable.
 
 # Binning
+
+METABAT OUT: MetaBAT 2 (v2.12.1) using minContig 2500, minCV 1.0, minCVSum 1.0, maxP 95%, minS 60, and maxEdges 200.
+6 bins (2474518 bases in total) formed. 
 
 1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
 contig coverage = number of overlapping reads for each base in a single contig. 
