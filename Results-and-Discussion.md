@@ -48,9 +48,11 @@ Since this graph doesn't exactly follow a normal distribution, it may be an effe
 
 
 2. How can this affect your future analyses and results?
+
 Trimming the reads essentially decreases the total number of reads present --> this reduces the coverage however increasing the quality of the data. Therefore, it improves the quality of mapping.
 
 3. How is the quality of your data after trimming?
+
 The quality of the data increases significantly after trimming since removes the reads that cannot be mapped to the reference genome.
 
 4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?
@@ -62,10 +64,11 @@ SLIDINGWINDOW: takes a sliding window approach to trimming; starts by scanning a
 # Genome and Metagenome Assembly
 
 1. What information can you get from the plots and reports given by the assembler (if you get any)?
+
 Megahit gives the final contigs in a FASTA format, no plots or reports.
-We get the statistics as:
 
 2. What intermediate steps generate informative output about the assembly?
+
 The folder "done" gives some information about the statistics of the contigs obtained. 
 ````
 2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
@@ -86,15 +89,18 @@ The folder "done" gives some information about the statistics of the contigs obt
 ````
 
 4. What is the difference between a ‘contig’ and a ‘unitig’?
+
 A contig is a maximum set of reads in a layout that in aggregate cover a contiguous interval.
 An Unitig is a uniquely assembled subset of overlapping fragments that have no competing choices in terms of internal overlaps.
 
 5. What is the difference between a ‘contig’ and a ‘scaffold’?
+
 A scaffold is a maximum set of contigs in a layout that are connected together by mate-links.
 
 6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+
 CHECKKKKK 
-k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. 
+k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however, it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. 
 
 7. Some assemblers can include a read-correction step before doing the assembly.
 
@@ -149,8 +155,11 @@ CHECK
 
 4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
 a)Is this expected?
+
 expected result; less number of contigs that map with the reference genome since we use loosely cultivated data. Highly likely that most of our genomes might not even be present in public databases
+
 - Does that mean your assembly is bad? Why?
+
 This doesn't necessarily mean that assembly is bad. Maybe it could be less accurate/precise since the reads arent easily identifiable.
 
 # Binning
@@ -160,9 +169,9 @@ METABAT OUT: MetaBAT 2 (v2.12.1) using minContig 2500, minCV 1.0, minCVSum 1.0, 
 ````
 
 1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
+
 contig coverage = number of overlapping reads for each base in a single contig. 
 high coverage; gives high quality of the bin
-
 tetranucleotide frequency = number of times a tetranucleotide appears in a single read 
 high frequency ( number of times a tetranucleotide appears); gives information on whether or not 2 contigs come from the same or different organism
 
@@ -173,16 +182,18 @@ high frequency ( number of times a tetranucleotide appears); gives information o
 # Binning evaluation
 1. How does CheckM estimate the completeness of your genomes? And the
 contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
-By definition, completeness is "an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single-copy genes, that should only be there once."
 
+By definition, completeness is "an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single-copy genes, that should only be there once."
 CheckM uses marker genes specific to a genome to get the completeness and the contamination 
 
 2. What is the difference between the estimates of “contamination” and
 “heterogeneity”?
+
 Genome contamination = number of multicopy marker genes identified in each marker set 
 Contamination = resulting from multiple strains or closely related species being binned into a single putative genome. calculated by examining the amino acid identity between multicopy marker genes. 
 
 3. How precise are the taxonomic ID’s you initially got?
+
 CHECK 
 Difficult to say since we got a low number of bins and that too of low quality 
 
@@ -191,6 +202,7 @@ CHECK
 
 # Annotation 
 1. What types of features are detected by the software? Which ones are more reliable prior ones?
+
 contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region
 CHECK
 
@@ -198,10 +210,12 @@ CHECK
 CHECK
 
 3. Why is it more difficult to do the functional annotation in eukaryotic genomes?
+
 Due to alternative splicing in eukaryotic genomes 
 A single might code for different proteins making it difficult to detect genes 
 
 4. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+
 steps : 
 can control e-value parameter
 use another database 
@@ -209,16 +223,18 @@ analyze manually hypothetical protein
 
 
 5. How can you evaluate the quality of the obtained functional annotation?
+
 - compare it to the one of another software in order to cross the results and estimate how reliable they are
 - could also check the e-value of the proteins found. Generally have lower e-value, because they belong to a genome that is not yet referenced.
 
 
 6. How comparable are the results obtained from two different structural annotation software?
+
 This method is usually useful when there is a "reference genome" ( outgroup) present.
 Since we don't have that in our case, we cant say that one was better than the other.
 
 #Mapping 
-What percentage of your reads map back to your contigs? Why do you think that
+- What percentage of your reads map back to your contigs? Why do you think that
 is?
 - What potential issues can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
@@ -230,13 +246,13 @@ relate to the type of sequencing data you are mapping?
 - Do you see big differences between replicates?
 
 # Post Mapping analysis 
-To think about:
+
 1. What is the structure of a SAM file, and how does it relate to a BAM file?
+
 SAM file - text file containing information about an alignment.
 BAM file - binary equivalent of a SAM file is a Binary Alignment Map (BAM) file -  stores the same data in a compressed binary representation
 
 2. What is the structure of vcf and bcf files?
-
 3. How many SNPs and INDELs do you get?
 4. How is the quality of those variants?
 5. What is the difference between the variant quality, the mapping quality, and the fastq quality?
@@ -247,16 +263,22 @@ BAM file - binary equivalent of a SAM file is a Binary Alignment Map (BAM) file 
 many counts would indicate that a gene is expressed?
 
 2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+
 The paper highlights that evaluation of the relative expression can be done but differential expression analysis is not possible due to statistical power. reason: lack of sequencing depth. Read counts give the relative expression of genes.
 
 
 
 #Phylophlan
 1. How precise are the taxonomic ID’s you got?
+
 the taxonomic ID's are generally more precise
+
 2. How could you improve them?
+
 Do like a homology search to see if the ID's we have match with those in other databases
+
 3. What are the implications of erroneous IDs to the analyses?
+
 Erroneous IDs causes us to end up with wrong conclusions about organisms that might not even belong to a particular environment.
 
 
