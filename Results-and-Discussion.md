@@ -19,6 +19,7 @@ identified?
 For each letter in the sequence in the second line, there is a symbol in the fourth line that checks the quality of the sequence.
 
 3. How is the quality of your data?
+
 FastQC mean quality scores 
 -images have been added
 
@@ -58,7 +59,9 @@ The quality of the data increases significantly after trimming since removes the
 4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 LEADING: This cuts bases off the start of a read ( if it is < threshold quality)
-TRAILING:This cuts bases off the end of a read ( if it is < threshold quality)
+
+TRAILING: This cuts bases off the end of a read ( if it is < threshold quality)
+
 SLIDINGWINDOW: takes a sliding window approach to trimming; starts by scanning at the 5' end and clips the read once the average quality within the window falls below a threshold
 
 # Genome and Metagenome Assembly
@@ -73,7 +76,6 @@ The folder "done" gives some information about the statistics of the contigs obt
 ````
 2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
 ````
-( mentioned above ^ )
 
 3. How many contigs do you expect? How many do you obtain?
 
@@ -99,16 +101,20 @@ A scaffold is a maximum set of contigs in a layout that are connected together b
 
 6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
 
-CHECKKKKK 
-k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however, it is also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. 
+k-mers are he sub-chains of k length contained in a character chain.
+it increases the chances of all the k-mers to overlap ( visualized in the Bruijn graph)
+it is a problem if they are too small --> complicated paths in graph
+On the other end, having big k-mers has the benefit of having fewer paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. 
 
-7. Some assemblers can include a read-correction step before doing the assembly.
+7. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
-8. What is this step doing?
+Read correction improves the accuracy of the sequencing data before assembly. Through this the errors in the raw sequencing reads are identified and corrected to produce high-quality reads that can be used for subsequent assembly.
 
-9. How different do different assemblers perform for the same data?
+8. How different do different assemblers perform for the same data?
 
-10. Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+The assemblers affect various factors of assembly like the complexity and size of the metagenome, sequencing technology, and assembly parameters. different assemblers produce different results, when using the same data.
+
+9. Can you see any other letter apart from AGTC in your assembly? If so, what are those?
 ````
 cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 ````
@@ -148,17 +154,18 @@ N75 and N90; 75% and 90% of the assembly contained in the contigs/scaffolds.
 If there is a smaller value of N50; we get a higher quality of the assembly since we want a small number of contigs
 
 2. How does your assembly compare with the reference assembly? What can have caused the differences?
-CHECK
+
 
 3. Why do you think your assembly is better/worse than the public one?
-CHECK
+
 
 4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
+
 a)Is this expected?
 
 expected result; less number of contigs that map with the reference genome since we use loosely cultivated data. Highly likely that most of our genomes might not even be present in public databases
 
-- Does that mean your assembly is bad? Why?
+b)Does that mean your assembly is bad? Why?
 
 This doesn't necessarily mean that assembly is bad. Maybe it could be less accurate/precise since the reads arent easily identifiable.
 
@@ -194,11 +201,11 @@ Contamination = resulting from multiple strains or closely related species being
 
 3. How precise are the taxonomic ID’s you initially got?
 
-CHECK 
 Difficult to say since we got a low number of bins and that too of low quality 
 
 4. Is it useful to have a rough ID of your assembled genome? Why?
-CHECK
+
+Maybe, since this gives a rough idea of what to expect. It doesn't necessarily have to be the right one, but it helps to anticipate the results.
 
 # Annotation 
 1. What types of features are detected by the software? Which ones are more reliable prior ones?
@@ -207,14 +214,13 @@ contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region
 CHECK
 
 2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
-CHECK
 
 3. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
 Due to alternative splicing in eukaryotic genomes 
-A single might code for different proteins making it difficult to detect genes 
+A single gene might code for different proteins making it difficult to detect genes 
 
-4. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+4. How many genes are annotated as ‘hypothetical proteins’? Why is that so? How would you tackle that problem?
 
 steps : 
 can control e-value parameter
@@ -231,19 +237,7 @@ analyze manually hypothetical protein
 6. How comparable are the results obtained from two different structural annotation software?
 
 This method is usually useful when there is a "reference genome" ( outgroup) present.
-Since we don't have that in our case, we cant say that one was better than the other.
-
-# Mapping 
-- What percentage of your reads map back to your contigs? Why do you think that
-is?
-- What potential issues can cause mRNA reads not to map properly to genes in the
-chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?
-- What percentage of reads map to genes?
-- How many reads do not map to genes? What does that mean? How does that
-relate to the type of sequencing data you are mapping?
-- What do you interpret from your read coverage differences across the genome?
-- Do you see big differences between replicates?
+Since we don't have that in our case, we can't say that one was better than the other.
 
 # Post Mapping analysis 
 
@@ -253,16 +247,32 @@ SAM file - text file containing information about an alignment.
 BAM file - binary equivalent of a SAM file is a Binary Alignment Map (BAM) file -  stores the same data in a compressed binary representation
 
 2. What is the structure of vcf and bcf files?
-3. How many SNPs and INDELs do you get?
-4. How is the quality of those variants?
-5. What is the difference between the variant quality, the mapping quality, and the fastq quality?
-6. How are these variants distributed along the genome?
+
+VCF format=text-based format and stores the variations in a tab-separated file.
+each row represents a genomic locus and each column represents a sample or annotation. The first few columns of the VCF file contain the genomic coordinates, reference allele, alternate allele(s), quality score, and filters applied to the variant call. The remaining columns contain the genotypes of each sample at the variant locus, along with any annotations.
+
+BCF format=binary representation of the VCF format
+more efficient for storing and processing large datasets. 
+It stores the same information as the VCF format but in a binary format that is compressed and indexed for fast retrieval.
+
+both represent a variant call at a specific genomic location
+
+
+3. What is the difference between the variant quality, the mapping quality, and the fastq quality?
+
+Variant quality - scores to evaluate the confidence level of a variant call (eg: SNP or an insertion/deletion ). 
+gives the probability that the variant call is accurate and not a false positive. 
+
+Mapping quality-  scores to evaluate the confidence level of a read alignment to a reference genome. 
+gives the probability that the read is mapped to the correct location in the genome. 
+
+Fastq quality - scores to evaluate the quality of the raw sequencing reads. 
+gives the probability that the base call is accurate and not a sequencing error. 
+
 
 #Read Counting
-1. What is the distribution of the counts per gene? Are most genes expressed? How
-many counts would indicate that a gene is expressed?
 
-2. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+1. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
 
 The paper highlights that evaluation of the relative expression can be done but differential expression analysis is not possible due to statistical power. reason: lack of sequencing depth. Read counts give the relative expression of genes.
 
@@ -275,11 +285,11 @@ the taxonomic ID's are generally more precise
 
 2. How could you improve them?
 
-Do like a homology search to see if the ID's we have match with those in other databases
+Do something similar to a homology search to see if the ID's we have match with those in other databases
 
 3. What are the implications of erroneous IDs to the analyses?
 
-Erroneous IDs causes us to end up with wrong conclusions about organisms that might not even belong to a particular environment.
+Erroneous IDs cause us to end up with wrong conclusions about organisms that might not even belong to a particular environment.
 
 
 
