@@ -9,27 +9,16 @@ reason:
 
 trim RNA: SRR4342137 and SRR4342139 ( forward and reverse strands) 
 
-Parameters:
-
-Paired-end mode (PE)
-phred33 quality score
-ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
-LEADING:3
-TRAILING:3
-SLIDINGWINDOW:4:15
-MINLEN:36
 Example for SRR4342137:
-wrong
 ````
-output=/home/camil/private/trimmed_RNA
-raw_RNA=/proj/g2020008/4_Thrash_2017/RNA_untrimmed
+output=
+raw_RNA=
 
 java -jar $TRIMMOMATIC_HOME/trimmomatic.jar PE -threads 2 -phred33 -trimlog \
 ${output}/trimlog_SRR4342137 \
 ${raw_RNA}/SRR4342137.1.fastq.gz ${raw_RNA}/SRR4342137.2.fastq.gz \
 ${output}/SRR4342137_1_paired.fastq.gz ${output}/SRR4342137_1_unpaired.fastq.gz \
 ${output}/SRR4342137_2_paired.fastq.gz ${output}/SRR4342137_2_unpaired.fastq.gz \
-ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10 \
 ````
 output: a new set of reads (trimmed) in .fastq format.
 
@@ -38,14 +27,11 @@ reason: quality assessment of the reads to check if data is of good quality ( pr
 
 Example for trimmed DNA:
 ````
-output=/home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_1_reads_quality_control
-raw_DNA=/proj/g2020008/4_Thrash_2017/DNA_trimmed
+output=
+raw_DNA=
 
 fastqc -o ${output}/DNA_trimmed ${raw_DNA}/*.fastq.gz
 cd ${output}/DNA_trimmed
-unzip '*.zip'
-rm *.zip
-multiqc .
 ````
 
 output: HTML report that summarises FastQC output.
