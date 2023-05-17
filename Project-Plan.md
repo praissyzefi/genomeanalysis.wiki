@@ -30,14 +30,14 @@ The primary analyses used in the paper are
 |Steps |Day | Metagenomics |
 |---|---|---|
 |1|29/03| Project Plan | 
-|2|01/03| Quality control of reads |
-|3|08/03| Trimming and binning|
-|4|10/03| Quality check of the bins |
-|5|15/03| Metagenome assembly | 
-|6|19/03| Annotation | 
-|7|22/03| Mapping/ Alignment |  
-|8|26/03| Phylogenetic analysis | 
-|9|26//03| Read counting | 
+|2|01/04| Quality control of reads |
+|3|08/04| Trimming and binning|
+|4|10/04| Quality check of the bins |
+|5|15/04| Metagenome assembly | 
+|6|19/04| Annotation | 
+|7|22/04| Mapping/ Alignment |  
+|8|26/04| Phylogenetic analysis | 
+|9|26/04| Read counting | 
 
 ## PROCEDURE 
 Due to the enormity of the data given, we use a subset of it. About 6 samples were obtained from hypoxic and oxic environments of the Gulf region. In these samples, we consider the Dissolved O2 concentration as the most important criterion based on which we look at the differences between the samples obtained in these regions.
@@ -74,8 +74,3 @@ genome_analysis_paper_4
 - ├── images
 - └── data
  
-
-
-#EXTRA INFO 
-after running MetaBAT, we got 6 bins that were formed after running it as a batch process. In order to increase the significance of our results, we could maybe try running it on the command line with the depth.txt file which gives the coverage information. (https://bitbucket.org/berkeleylab/metabat/wiki/Home) 
-Doing this since, the bins formed in the paper ( 76 ) were far too much compared to what we got. Just for clarification purposes.
