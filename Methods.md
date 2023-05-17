@@ -11,9 +11,6 @@ trim RNA: SRR4342137 and SRR4342139 ( forward and reverse strands)
 
 Example for SRR4342137:
 ````
-output=
-raw_RNA=
-
 java -jar $TRIMMOMATIC_HOME/trimmomatic.jar PE -threads 2 -phred33 -trimlog \
 ${output}/trimlog_SRR4342137 \
 ${raw_RNA}/SRR4342137.1.fastq.gz ${raw_RNA}/SRR4342137.2.fastq.gz \
@@ -27,9 +24,6 @@ reason: quality assessment of the reads to check if data is of good quality ( pr
 
 Example for trimmed DNA:
 ````
-output=
-raw_DNA=
-
 fastqc -o ${output}/DNA_trimmed ${raw_DNA}/*.fastq.gz
 cd ${output}/DNA_trimmed
 ````
@@ -65,7 +59,7 @@ reason: The assembly then needs to be evaluated in order to check the quality. W
 Example:
 ````
 #command
-metaquast.py -t 2 /home/prze1839/genome_analysis/DNA/megahit/final.contigs.fa -o /home/prze1839/genome_analysis/DNA/MetaQuast_results/assembly_evaluation --max-ref-num 0
+metaquast.py -t 2 /home/prze1839/genome_analysis/DNA/megahit/final.contigs.fa -o /home/prze1839/genome_analysis/DNA/MetaQuast_results/assembly_evaluation --max-ref-num 1
 ````
 output: HTML reports (report.html + icarus.html).
 
@@ -100,7 +94,7 @@ To find differences between the expression of the genes in a hypoxic or oxic env
 
 Example (here for bin 1):
 ````
-# Your commands
+# commands
 bins=/home/prze1839/genome_analysis/DNA/Prokka/bacteria/fna_files
 trimmed_RNA=/home/prze1839/genome_analysis/RNA
 output=/home/prze1839/genome_analysis/DNA/Mapping_Analysis
