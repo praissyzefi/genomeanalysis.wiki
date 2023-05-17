@@ -54,20 +54,11 @@ output: HTML report that summarises FastQC output.
 reason: assembling good quality reads into contigs
 we are pooling the reads from both oxic and hypoxic environments because we are handling DNA, which means that the type of environment is not giving bias to our assembly and it will also help to assemble since there will be more reads.
 
-Parameters (for advanced usage):
-
---kmin-1pass
---k-min 65
---k-max 105
---k-step 10
 Example:
-
-
 ````
 #command
 megahit -1  SRR4342129_1.paired.trimmed.fastq.gz,SRR4342133_1.paired.trimmed.fastq.gz  -2 SRR4342129_2.paired.trimmed.fastq.gz,SRR4342133_2.paired.trimmed.fastq.gz -o megahit_2129_and_2133_output --kmin-1pass --k-list 21
 ````
-
 output: contigs in fasta format (.fa)
 
 # Binning (Metabat)
@@ -85,23 +76,16 @@ output: bins in fasta format .faa
 # Assembly evaluation (MetaQuast)
 reason: The assembly then needs to be evaluated in order to check the quality. We want to make statistics with the number of contigs, the length of the assembly, the length of the largest contig, and also statistics like N50 or N90.
 
-
 Example:
 ````
 #command
-
 metaquast.py -t 2 /home/prze1839/genome_analysis/DNA/megahit/final.contigs.fa -o /home/prze1839/genome_analysis/DNA/MetaQuast_results/assembly_evaluation --max-ref-num 0
 ````
-
 output: HTML reports (report.html + icarus.html).
 
 # Binning evaluation (CheckM)
 reason: check the quality of the bins (like the completeness and the contamination) 
 
-Parameters:
-
--x fa
---reduced_tree
 Example:
 ````
 #command
@@ -113,6 +97,7 @@ output: table with genome statistics along with other files.
 
 # Functional annotation (Prokka)
 reason:  annotate the bins to predict what genetic elements it encodes.
+
 Example (for bin 4):
 ````
 # commands
@@ -144,12 +129,6 @@ The output here is a .bam file.
 # Read counting (Htseq)
 reason: after mapping RNA to bins, to know how many reads are mapped to genetic features (genes) and which ones.
 
-Parameters:
-
--f bam
--r pos
--t CDS
--i ID
 Example:
 ````
 # command
