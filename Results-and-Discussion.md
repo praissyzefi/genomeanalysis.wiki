@@ -153,13 +153,7 @@ N50; means 50% of the assembly is contained in contigs or scaffolds equal to or 
 N75 and N90; 75% and 90% of the assembly contained in the contigs/scaffolds.  
 If there is a smaller value of N50; we get a higher quality of the assembly since we want a small number of contigs
 
-2. How does your assembly compare with the reference assembly? What can have caused the differences?
-
-
-3. Why do you think your assembly is better/worse than the public one?
-
-
-4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
+2. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
 
 a)Is this expected?
 
@@ -181,10 +175,6 @@ contig coverage = number of overlapping reads for each base in a single contig.
 high coverage; gives high quality of the bin
 tetranucleotide frequency = number of times a tetranucleotide appears in a single read 
 high frequency ( number of times a tetranucleotide appears); gives information on whether or not 2 contigs come from the same or different organism
-
-2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
-
-3. Do the numbers add up? Is this expected? What does it mean?
 
 # Binning evaluation
 1. How does CheckM estimate the completeness of your genomes? And the
@@ -211,16 +201,13 @@ Maybe, since this gives a rough idea of what to expect. It doesn't necessarily h
 1. What types of features are detected by the software? Which ones are more reliable prior ones?
 
 contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region
-CHECK
 
-2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
-
-3. Why is it more difficult to do the functional annotation in eukaryotic genomes?
+2. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
 Due to alternative splicing in eukaryotic genomes 
 A single gene might code for different proteins making it difficult to detect genes 
 
-4. How many genes are annotated as ‘hypothetical proteins’? Why is that so? How would you tackle that problem?
+3. How many genes are annotated as ‘hypothetical proteins’? Why is that so? How would you tackle that problem?
 
 steps : 
 can control e-value parameter
@@ -228,13 +215,13 @@ use another database
 analyze manually hypothetical protein 
 
 
-5. How can you evaluate the quality of the obtained functional annotation?
+4. How can you evaluate the quality of the obtained functional annotation?
 
 - compare it to the one of another software in order to cross the results and estimate how reliable they are
 - could also check the e-value of the proteins found. Generally have lower e-value, because they belong to a genome that is not yet referenced.
 
 
-6. How comparable are the results obtained from two different structural annotation software?
+5. How comparable are the results obtained from two different structural annotation software?
 
 This method is usually useful when there is a "reference genome" ( outgroup) present.
 Since we don't have that in our case, we can't say that one was better than the other.
