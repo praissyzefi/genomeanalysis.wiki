@@ -60,7 +60,16 @@ The folder "done" gives some information about the statistics of the contigs obt
 ( mentioned above ^ )
 
 3. How many contigs do you expect? How many do you obtain?
-CHECK 
+
+2023-04-18 15:10:18 - Start assembly. Number of CPU threads 16
+2023-04-18 15:10:18 - k list: 21
+2023-04-18 15:10:18 - Memory used: 121485448396
+2023-04-18 15:10:18 - Extracting solid (k+1)-mers and building sdbg for k = 21
+2023-04-18 17:39:20 - Assemble contigs from SdBG for k = 21
+2023-04-18 21:18:38 - Merging to output final contigs
+2023-04-18 21:18:51 - 1124397 contigs, total 400342908 bp, min 200 bp, max 9147 bp, avg 356 bp, N50 353 bp
+2023-04-18 21:18:52 - ALL DONE. Time elapsed: 22460.503884 seconds
+
 
 4. What is the difference between a ‘contig’ and a ‘unitig’?
 A contig is a maximum set of reads in a layout that in aggregate cover a contiguous interval.
