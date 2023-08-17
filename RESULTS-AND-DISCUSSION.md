@@ -258,10 +258,8 @@ How precise are the taxonomic ID’s you got? How could you improve them? What a
 
 Phylophlan Result:
 
+![image](https://github.com/praissyzefi/genomeanalysis/assets/94395382/e867b551-6d92-4b1d-bc6a-70360abbcba1)
 
-
-
-IMAGE
 
 ### Conclusion
 The genomes of several of the bins are closely related to one another and are part of the same clade in the tree of life. The phylogenetic placement appears to be successful because all predicted lineages from Phylophlan agree with the prediction of CheckM.
