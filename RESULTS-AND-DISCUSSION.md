@@ -126,7 +126,7 @@ Metabat uses information about the contig coverage and tetranucleotide frequency
 
 Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
 
-.....
+check
 
 Do the numbers add up? Is this expected? What does it mean?
 
@@ -142,7 +142,30 @@ check
 
 Metaquast measures the quality of a newly produced genomic assembly. It takes numerous assemblies and can operate both with and without a reference genome to compare against. Reference sequences are compared to the contigs that the assembly generates. Input is the final assembled fasta files and the output is fasta files and html reports on the data.
 
-IMAGE 
+| | final.contigs|
+|--------|-------|
+|# contigs(>= 0 bp) |1124397|
+|# contigs (>= 1000 bp) |25199|
+|# contigs (>= 5000 bp) |61|
+|# contigs (>= 10000 bp) |0|
+|# contigs (>= 25000 bp) |0|
+|# contigs (>= 50000 bp) |0|
+|Total length (>= 0 bp) |400342908|
+|Total length (>= 1000 bp) |36607889|
+|Total length (>= 5000 bp) |364298|
+|Total length (>= 10000 bp) |0|
+|Total length (>= 25000 bp) |0|
+|Total length (>= 50000 bp) |0|
+|# contigs |154533|
+|Largest contig |9147|
+|Total length |121709618|
+|GC (%) |51.16|
+|N50 |762|
+|N75 |600|
+|L50 |53302|
+|L75 |98685|
+|# N's per 100 kbp |0.00|
+
 
 What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 
