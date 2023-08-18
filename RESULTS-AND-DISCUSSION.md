@@ -2,20 +2,20 @@ Here we discuss the findings of the analyses and the significance of the results
 
 
 ## Analyses Performed 
-Reads preprocessing: trimming + quality check (before and after)
-Metagenome assembly
-Binning
-Quality check of assembly and bins
-Functional annotation
-Basic phylogenetic placement of bins (Taxonomic ID)
-Analyses of activity (expression level) of different bins
+- Reads preprocessing: trimming + quality check (before and after)
+- Metagenome assembly
+- Binning
+- Quality check of assembly and bins
+- Functional annotation
+- Basic phylogenetic placement of bins (Taxonomic ID)
+- Analyses of activity (expression level) of different bins
 
 ## Directory Tree
 ![image](https://github.com/praissyzefi/genomeanalysis/assets/94395382/bcebefad-5671-406f-97ee-e0b8359196fc)
 
 
 ## Reads Quality Control and Preprocessing
-The first step of analyzing the raw data is checking its quality. Both the DNA and RNA data were run through FastQC[[1]](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to evaluate its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic[[2]](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) which removed out the following
+The first step of analyzing the raw data is checking its quality. Both the DNA and RNA data were run through FastQC[[1]](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to evaluate its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic[[2]]. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) which removed out the following
 
 - adapter sequences
 - the leading and trailing bases with quality below 3
@@ -56,20 +56,20 @@ How can this affect your future analyses and results?
 
 How is the quality of your data after trimming?
 
->The quality depends on the Phred scores(Q). Any sequence with a score of 20 is considered a bad quality. In this case, the scores lie in the range of >29-40, which states that the quality of the sequences are good.
+>The quality depends on the Phred scores(Q). Any sequence with a score of 20 is considered a bad quality. In this case, the scores lie in the range of >29-40, which states that the quality of the sequences is good.
 
 What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
 
->The issues can be due to various set of sequence repeats. Primers, adapters sequences are attached to the reads during the amplification and >sequencing and they need to be removed before running any kind of analysis. Accumulation of these short reads could deplete the sequence quality and >even further in the analysis they may interfere with the results. These reads may affect the mapping and alignment of the sequences further down the >analysis. Hence these reads need to be trimmed before the start of analysis.
+>The issues can be due to various sets of sequence repeats. Primers and adapters sequences are attached to the reads during the amplification and >sequencing and they need to be removed before running any kind of analysis. Accumulation of these short reads could deplete the sequence quality and >even further in the analysis they may interfere with the results. These reads may affect the mapping and alignment of the sequences further down the >analysis. Hence these reads need to be trimmed before the start of the analysis.
 
-What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+What do the LEADING, TRAILING and SLIDING WINDOW options do?
 
->LEADING: delete all bases at the beginning of a sequence which is N or below a quality threshold that the user defines
->TRAILING: delete all bases at the end of a sequence which is N or below a quality threshold that the user defines
+>LEADING: delete all bases at the beginning of a sequence that is N or below a quality threshold that the user defines
+>TRAILING: delete all bases at the end of a sequence that is N or below a quality threshold that the user defines
 >SLIDINGWINDOW: scan the reads with a sliding window whose size is defined by the user, calculating the average score and cutting when the average >quality per base drops below the quality score defined by the user.
 
 ### Conclusion
-The DNA that had been trimmed already had sufficient quality. The FastQC analysis revealed that the untrimmed RNA's quality was insufficient for further processing. The read quality have much improved after trimming. In comparison to unpaired reads, coupled reads have higher quality.
+The DNA that had been trimmed already had good quality. The FastQC analysis revealed that the untrimmed RNA's quality was insufficient for further processing. The read quality has much improved after trimming. In comparison to unpaired reads, coupled reads have higher quality.
 
 ## Metagenome Assembly
 
@@ -85,47 +85,43 @@ What intermediate steps generate informative output about the assembly?
 
 How many contigs do you expect? How many do you obtain?
 
->The expected results are the one provided in the research article i.e, 28,080 contigs, totaling 217,715,956 bp. Of these, 303 contigs were over 50 >kbp, 72 were over 100 kbp, and the largest contig was just under 495 kbp. And the obtained results are
+>The expected results are the ones provided in the research article i.e., 28,080 contigs, totaling 217,715,956 bp. Of these, 303 contigs were over 50 >kbp, 72 were over 100 kbp, and the largest contig was just under 495 kbp. And the obtained results are
 >326499 contigs, total 235744011 bp, min 200 bp, max 158764 bp, avg 722 bp, N50 810 bp.
 
 What is the difference between a ‘contig’ and a ‘unitig’?
 
->Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . Unitigs are a type of >contig consistent with all the data: reads, overlaps and mate constraints.
+>Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs. Unitigs are a type of >contig consistent with all the data: reads, overlaps, and mate constraints.
 
 What is the difference between a ‘contig’ and a ‘scaffold’?
 
->A scaffold is a collection of contigs that has been arranged and given distances between each contig. Each gap distance is calculated using mate pairs >that span the gap and are anchored in neighboring contigs.
+>A scaffold is a collection of contigs that have been arranged and given distances between each contig. Each gap distance is calculated using mate pairs >that span the gap and are anchored in neighboring contigs.
 
-What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?
+What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small K-mer? And a big K-mer?
 
->A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the k-mer size. Small k->mers produce short contigs with lots of connections and large k-mers result in longer contigs with fewer connections. For this reason, the ideal k-mer >size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the >assembly multiple times with different k-mers, in this case k-list 69,79,89 were used.
+>A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the kmer size. Small k->mers produce short contigs with lots of connections and large k-mers result in longer contigs with fewer connections. For this reason, the ideal k-mer >size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60. Megahit can conduct the >assembly multiple times with different k-mers, in this case, k-list 69,79,89 were used.
 
 Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
->Before executing the assembly, the read-correction step of the procedure involves finding and fixing faults in the sequencing reads. The goal of this >stage is to decrease errors like base substitutions, insertions, and deletions in order to increase read accuracy.In the read-correction process, the >reads are typically analyzed and compared to a reference genome or a set of high-quality reads. To discover and correct errors based on patterns, >statistical models, or other heuristics is the main principle behind read correction, which can be accomplished using a variety of algorithms and >techniques.
+>Before executing the assembly, the read-correction step of the procedure involves finding and fixing faults in the sequencing reads. The goal of this >stage is to decrease errors like base substitutions, insertions, and deletions in order to increase reading accuracy. In the read-correction process, the >reads are typically analyzed and compared to a reference genome or a set of high-quality reads. Discover and correct errors based on patterns, >statistical models, or other heuristics is the main principle behind read correction, which can be accomplished using a variety of algorithms and >techniques.
 
 How different do different assemblers perform for the same data?
 
->Different assemblers can vary in their performance when applied to the same data. The performance differences can arise from various factors, >including algorithmic approaches, Software maturity, Parameters and evaluation metrics.
+>Different assemblers can vary in their performance when applied to the same data. The performance differences can arise from various factors, >including algorithmic approaches, Software maturity, Parameters, and evaluation metrics.
 
 Can you see any other letter apart from AGTC in your assembly? If so, what are those? 
->No different characters than AGTC were observed, but if there were different characters does would represent an "ambiguous nucleotide", a gap or just >"N" for any base.
+>No different characters than AGTC were observed, but if there were different characters would represent an "ambiguous nucleotide", a gap, or just >"N" for any base.
 
 ### Conclusion
-Although successful, the metagenome assemblies generated more contigs of shorter length than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
+Although successful, the metagenome assemblies generated more contigs of shorter lengths than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
 
 ## Binning
 [Metabat](httnd_outputs/metabat_script.sh)
 
-After assembly, the organisms present in the sample needs to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input were fasta files and the output that were fasta files as well[[4]](https://bitbucket.org/berkeleylab/metabat/wiki/Home). The output was 26 bins.
+After assembly, the organisms present in the sample need to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input was fasta files and the output that were fasta files as well[[4]](https://bitbucket.org/berkeleylab/metabat/wiki/Home). The output was 26 bins.
 
 Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
 
 >Contig coverage informs you of the typical number of reads that were made available for each base inside a contig. The nucleotide sequence in a contig >was validated by numerous reads, indicating excellent coverage. It can help you determine how much you can rely on your contigs and, hence, your >assembly. Tetranucleotide frequency displays how frequently a particular sequence of four bases (such as AATG or GCGC) can be found in a genome. These >short DNA pieces frequently deviate from the anticipated frequency in closely related species, making it possible to compare genomes without first >aligning them.
-
-Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
-
-check
 
 Do the numbers add up? Is this expected? What does it mean?
 
@@ -173,7 +169,7 @@ How does your assembly compare with the reference assembly? What can have caused
 
 Why do you think your assembly is better/worse than the public one?
 
->The analysis in the article is the better one, because of the size of the dataset. The large data makes the results more statistically sound and >stable compared to results obtained in the project with small data.
+>The analysis in the article is the better one, because of the size of the dataset. The large data makes the results more statistically sound and >stable compared to the results obtained in the project with small data.
 
 When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?
 
@@ -193,7 +189,7 @@ IMAGE
 
 
 
-How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
+How does CheckM estimate the completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
 
 >Using the amount of marker sets, CheckM calculates the genome's degree of completion while bearing in mind that not all of the marker sets may be >recognized. Estimates of genome contamination are based on the number of multicopy marker genes found in each marker collection. Since we are just >evaluating the bins using a small number of genomes and marker genes and taking into account the fact that some of the species haven't been sequenced >before, these results might not accurately reflect the situation.
 
@@ -300,16 +296,16 @@ Not many interpretations are possible as the bins can't be compared to each othe
 
 ## References
 
-FastQC (https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
-Trimmomatic (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
-Megahit (https://github.com/voutcn/megahit)
-Metabat (https://bitbucket.org/berkeleylab/metabat/wiki/Home)
-MetaQuast (https://quast.sourceforge.net/docs/manual.html)
-CheckM (https://github.com/Ecogenomics/CheckM/wiki/Quick-Start)
-Prokka (https://github.com/tseemann/prokka#invoking-prokka)
-Phylophlan (https://github.com/biobakery/phylophlan/wiki)
-BWA (https://bio-bwa.sourceforge.net/bwa.shtml)
-HTSeq (https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)
+- 1. FastQC (https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+- 2. Trimmomatic (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+- 3. Megahit (https://github.com/voutcn/megahit)
+- 4. Metabat (https://bitbucket.org/berkeleylab/metabat/wiki/Home)
+- 5. MetaQuast (https://quast.sourceforge.net/docs/manual.html)
+- 6. CheckM (https://github.com/Ecogenomics/CheckM/wiki/Quick-Start)
+- 7. Prokka (https://github.com/tseemann/prokka#invoking-prokka)
+- 8. Phylophlan (https://github.com/biobakery/phylophlan/wiki)
+- 9. BWA (https://bio-bwa.sourceforge.net/bwa.shtml)
+- 10. HTSeq (https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)
 
 
 
