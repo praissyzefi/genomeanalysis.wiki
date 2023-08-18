@@ -22,7 +22,7 @@ The first step of analyzing the raw data is checking its quality. Both the DNA a
 - sequences where the average quality per base is below 15 in a 4-base wide sliding window
 - all reads shorter than 36 bases.
 
-## Example:
+### Example:
 ### Trimmed DNA 
 
 SRR4342129_1.paired.trimmed_fastqc - per base sequence quality 
@@ -73,9 +73,8 @@ The DNA that had been trimmed already had sufficient quality. The FastQC analysi
 
 ## Metagenome Assembly
 
-ts_and_outputs/megahit_script.sh)
 
-This analysis is to perform the DNA assembly. The forward and reverse trimmed sequence needs to be assembled to obtain a whole genome, which is used for the further analysis to predict the set of species present in the sample[[3]](https://github.com/voutcn/megahit). The parameters used for the assembly are as follows.
+This analysis is to perform the DNA assembly. The forward and reverse trimmed sequence needs to be assembled to obtain a whole genome, which is used for further analysis to predict the set of species present in the sample[[3]](https://github.com/voutcn/megahit). The parameters used for the assembly are as follows.
 
 --kmin-1pass
 --k-list 69,79,89
@@ -135,10 +134,7 @@ Do the numbers add up? Is this expected? What does it mean?
 ### Conclusion
 When it comes to the quantity of bins detected, MetaBat performs better than other tools as a tool for metagenome binning. The software's inability to generate extra bins could possibly be explained by the low length of several contigs in our assembly. Since the average contig lengths and contig coverage would have been larger, a better assembly that utilized all DNA sequence data most likely would have also yielded more bins.
 
-Assembly Evaluation
-
-check 
-[Metaquast](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/metaquast_script.sh)
+## Assembly Evaluation
 
 Metaquast measures the quality of a newly produced genomic assembly. It takes numerous assemblies and can operate both with and without a reference genome to compare against. Reference sequences are compared to the contigs that the assembly generates. Input is the final assembled fasta files and the output is fasta files and html reports on the data.
 
@@ -186,11 +182,9 @@ When running metaQuast for a metagenome, it may happen that very few contigs map
 ### Conclusion
 The evaluation was performed using MetaQuast, and the results show that there are very few aligned bases or contigs, which is not surprising considering the origin of our reference genomes. Low alignment numbers to the reference genomes were anticipated given that the sample likely contained mostly uncultivated bacteria. The results of MetaQuast could be enhanced (i.e., have more alignments) by selecting the reference genomes independently. It is challenging to assess the quality of a de novo metagenome from a mostly unstudied ecosystem up until now.
 
-Binning Evaluation
-[Che
-ckM](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/checkm_script.sh)
+## Binning Evaluation
 
-When working with metagenomes, CheckM offers a set of tools for evaluating the quality of genomes. It provides you with a number of fundamental genome/bin statistics, estimates the completeness and contamination, and provides you with a rough taxonomic ID. This tool produces report files and accepts fasta files as input[[6]](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start).
+In working with metagenomes, CheckM offers a set of tools for evaluating the quality of genomes. It provides you with a number of fundamental genome/bin statistics, estimates the completeness and contamination, and provides you with a rough taxonomic ID. This tool produces report files and accepts fasta files as input[[6]](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start).
 
 CheckM Result:
 
@@ -218,9 +212,7 @@ Is it useful to have a rough ID of your assembled genome? Why?
 ### Conclusion
 Out of the obtained bins, almost all the bins are expressing low contamination values. Over all more than half of the bins are almost complete.Because of the generality of the phylogenetic placements and the fact that nothing unexpected has emerged, a judgment of the lineage prediction is not really attainable just yet. If there had been more time, it would have been helpful to compare the bin quality with the results of a different metagenome binning program.
 
-Functional Annotation
-[Pro
-kka](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/prokka_script.sh)
+## Functional Annotation
 
 A tool pipeline called Prokka includes many techniques for annotating prokaryotic genomes. Through the prediction and identification of genetic components encoded in the genome, it integrates structural and functional annotation[[7]](https://github.com/tseemann/prokka#invoking-prokka). This program outputs gff files among other things from input fasta files.The parameters used were:
 
@@ -246,9 +238,8 @@ How comparable are the results obtained from two different structural annotation
 ### Conclusion
 In addition to identifying numerous coding sequence sections, Prokka's research also identified other functional annotations, such as various RNAs and repetition regions. The number of bases and the amount of CDS in a bin are clearly correlated. A significant amount is speculative since many CDS couldn't be matched with a specific protein. If time permits, this should be addressed as it presents a challenge for future expression level analyses.
 
-Phylogenetic Placement
-[Phy
-lophlan](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/phylophlan_script.sh)
+## Phylogenetic Placement
+
 
 >It is a tool that reconstructs phylogenetic trees with a high degree of resolution and accuracy using data from the entire genome. For metagenomic >analyses, it is especially recommended. PhyloXML and a Newick Tree are the outputs of this software, which takes a genome file and fasta files as >input [[8]](https://github.com/biobakery/phylophlan/wiki).
 
@@ -256,7 +247,7 @@ How precise are the taxonomic ID’s you got? How could you improve them? What a
 
 >As this part of the analysis, the output wasn't precise about taxonomy and gave a general representation of the phylogeny. Compared to checkm, this >result is more accurate.By comparing the results of several databases for the same dataset, we may arrive at a consensus taxonomic ID and increase the >reliability of the results. This information could be improved using other databases that currently exist and are specifically used for the assignment >of taxonomic IDs.When phylogenetic placement assigns a species to the incorrect taxon, the anticipated abundance of that species may increase or >decrease, which may result in incorrect assumptions about the composition of microbes when the DNA samples are further analyzed. For instance, it >could imply in this study that bacteria are discovered in the dead zone despite not being able to thrive there.
 
-Phylophlan Result:
+## Phylophlan Result:
 
 ![image](https://github.com/praissyzefi/genomeanalysis/assets/94395382/e867b551-6d92-4b1d-bc6a-70360abbcba1)
 
@@ -264,9 +255,8 @@ Phylophlan Result:
 ### Conclusion
 The genomes of several of the bins are closely related to one another and are part of the same clade in the tree of life. The phylogenetic placement appears to be successful because all predicted lineages from Phylophlan agree with the prediction of CheckM.
 
-Mapping and Analysis
-[BWA
-/SAMtools](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/bwa_script.sh)
+## Mapping and Analysis
+
 
 Low-divergent sequences can be mapped using BWA against a reference genome as long as they don't have an exon-intron structure. These labs will use it frequently to map reads against assembled genomes for a variety of purposes. The most recent method, BWA-MEM, which we utilized is typically advised for high-quality queries because it is quicker and more accurate. Algorithm BWA-MEM accomplishes local alignment. It might generate several principal alignments for various sections of the query sequence. This capability is essential for lengthy sequences. Some tools, like Picard's markDuplicates, do not, however, function with split alignments.
 
@@ -283,17 +273,15 @@ What do you interpret from your reads coverage differences across the genome (bi
 ### Conclusion
 The RNA Mapping showed generally low percentages of mapped reads but also a very high variation across the bins. Low values are again expected when working with metagenomic and metatranscriptomic data for reasons explained above. Not many conclusions can be drawn here, since DNA Mapping results are necessary to interpret the RNA mapped reads correctly.
 
-Read Counting
-[HTS
-eq](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/htseq_script.sh)
+## Read Counting
 
 After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis. This analysis was only done on the bins that had a contamination level lower than 11% [[10]](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
 
-Parameters used:
+### Parameters used:
 
 -f bam: format of the input. In our case BAM. -r pos: the alignment has been sorted by alignment position. -t CDS: feature type, which is CDS in the GFF-file (coding sequence). -i ID: GFF-attribute which will be used as feature ID. -s no: whether the data is from a strand-specific assay. The default is yes, so we change it to no.
 
-Few Bin result
+### Few Bin result
 
 image 
 
@@ -310,7 +298,8 @@ In the metagenomics project, the data doesn’t offer enough statistical power f
 ### Conclusion
 Not many interpretations are possible as the bins can't be compared to each other and because many proteins that are highly expressed aren't identified by Prokka. The identified highly expressed genes are ubiquitous and don't offer conclusions about the difference in metabolism.
 
-References
+## References
+
 FastQC (https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 Trimmomatic (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
 Megahit (https://github.com/voutcn/megahit)
