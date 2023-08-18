@@ -15,7 +15,7 @@ Here we discuss the findings of the analyses and the significance of the results
 
 
 ## Reads Quality Control and Preprocessing
-The first step of analyzing the raw data is checking its quality. Both the DNA and RNA data were run through FastQC[[1]](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to evaluate its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic[[2]]. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) which removed out the following
+The first step of analyzing the raw data is checking its quality. Both the DNA and RNA data were run through FastQC[[1]](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to evaluate its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic[[2]]. (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) which removed out the following
 
 - adapter sequences
 - the leading and trailing bases with quality below 3
@@ -94,7 +94,8 @@ What is the difference between a ‘contig’ and a ‘unitig’?
 
 What is the difference between a ‘contig’ and a ‘scaffold’?
 
->A scaffold is a collection of contigs that have been arranged and given distances between each contig. Each gap distance is calculated using mate pairs >that span the gap and are anchored in neighboring contigs.
+>A scaffold is a collection of contigs that have been arranged and given distances between each contig. Each gap distance is calculated using mate pairs 
+>that span the gap and are anchored in neighboring contigs.
 
 What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small K-mer? And a big K-mer?
 
@@ -109,13 +110,13 @@ How different do different assemblers perform for the same data?
 >Different assemblers can vary in their performance when applied to the same data. The performance differences can arise from various factors, >including algorithmic approaches, Software maturity, Parameters, and evaluation metrics.
 
 Can you see any other letter apart from AGTC in your assembly? If so, what are those? 
->No different characters than AGTC were observed, but if there were different characters would represent an "ambiguous nucleotide", a gap, or just >"N" for any base.
+>No different characters than AGTC were observed, but if there were different characters would represent an "ambiguous nucleotide", a gap, or just 
+>"N" for any base.
 
 ### Conclusion
 Although successful, the metagenome assemblies generated more contigs of shorter lengths than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
 
 ## Binning
-[Metabat](httnd_outputs/metabat_script.sh)
 
 After assembly, the organisms present in the sample need to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input was fasta files and the output that were fasta files as well[[4]](https://bitbucket.org/berkeleylab/metabat/wiki/Home). The output was 26 bins.
 
@@ -134,7 +135,8 @@ When it comes to the quantity of bins detected, MetaBat performs better than oth
 
 Metaquast measures the quality of a newly produced genomic assembly. It takes numerous assemblies and can operate both with and without a reference genome to compare against. Reference sequences are compared to the contigs that the assembly generates. Input is the final assembled fasta files and the output is fasta files and html reports on the data.
 
-| | final.contigs|
+Metaquast Assembly Report
+| Statistics without reference | final.contigs|
 |--------|-------|
 |# contigs(>= 0 bp) |1124397|
 |# contigs (>= 1000 bp) |25199|
@@ -182,12 +184,6 @@ The evaluation was performed using MetaQuast, and the results show that there ar
 
 In working with metagenomes, CheckM offers a set of tools for evaluating the quality of genomes. It provides you with a number of fundamental genome/bin statistics, estimates the completeness and contamination, and provides you with a rough taxonomic ID. This tool produces report files and accepts fasta files as input[[6]](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start).
 
-CheckM Result:
-
-
-IMAGE 
-
-
 
 How does CheckM estimate the completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
 
@@ -206,7 +202,7 @@ Is it useful to have a rough ID of your assembled genome? Why?
 >A preliminary ID might be quite useful to learn the species makeup because we are working with metagenomes. The information about the family is still >important even if we don't get to the species category. Additionally, when we contrast our results with the phylogenetic placement when we perform >Phylophlan, we will learn more information.
 
 ### Conclusion
-Out of the obtained bins, almost all the bins are expressing low contamination values. Over all more than half of the bins are almost complete.Because of the generality of the phylogenetic placements and the fact that nothing unexpected has emerged, a judgment of the lineage prediction is not really attainable just yet. If there had been more time, it would have been helpful to compare the bin quality with the results of a different metagenome binning program.
+Out of the obtained bins, almost all the bins are expressing low contamination values. Over all more than half of the bins are almost complete. Because of the generality of the phylogenetic placements and the fact that nothing unexpected has emerged, a judgment of the lineage prediction is not really attainable just yet. If there had been more time, it would have been helpful to compare the bin quality with the results of a different metagenome binning program.
 
 ## Functional Annotation
 
@@ -215,7 +211,7 @@ A tool pipeline called Prokka includes many techniques for annotating prokaryoti
 --kingdom: the default setting is bacteria, but in same cases it was specified to be archaea.
 --prefix: file name output.
 
-What types of features are detected by the software? Which ones are more reliable a prior?
+What types of features are detected by the software? Which ones are more reliable the prior?
 
 >The software gives information on contigs, bases, CDS, rRNA, tmRNA, tRNA, and repeat regions. The most reliable ones might be the RNAs since those are >encoded by highly conserved regions, and would be less susceptible to change.
 
@@ -253,7 +249,6 @@ The genomes of several of the bins are closely related to one another and are pa
 
 ## Mapping and Analysis
 
-
 Low-divergent sequences can be mapped using BWA against a reference genome as long as they don't have an exon-intron structure. These labs will use it frequently to map reads against assembled genomes for a variety of purposes. The most recent method, BWA-MEM, which we utilized is typically advised for high-quality queries because it is quicker and more accurate. Algorithm BWA-MEM accomplishes local alignment. It might generate several principal alignments for various sections of the query sequence. This capability is essential for lengthy sequences. Some tools, like Picard's markDuplicates, do not, however, function with split alignments.
 
 Samtools is a collection of tools for working with alignments in the BAM format. It does sorting, merging, and indexing, enables quick read retrieval in any location, and imports from and exports to the SAM (Sequence Alignment/Map) format . utilized parameter. By mapping against the RNA readings, this software will reveal how the genes are expressed in the various bins. Additionally, the fact that our RNA reads come from both oxic and hypoxic environments will educate us of how the genes are expressed under various circumstances [[9]](https://bio-bwa.sourceforge.net/bwa.shtml).
@@ -267,11 +262,11 @@ What do you interpret from your reads coverage differences across the genome (bi
 >Either a difference in transcription activity or the abundance of the bins can account for the discrepancy in bin percentages. It is impossible to >determine if the variation in read coverage is caused by different DNA or somewhat different RNA levels without using DNA Mapping as a comparison.
 
 ### Conclusion
-The RNA Mapping showed generally low percentages of mapped reads but also a very high variation across the bins. Low values are again expected when working with metagenomic and metatranscriptomic data for reasons explained above. Not many conclusions can be drawn here, since DNA Mapping results are necessary to interpret the RNA mapped reads correctly.
+The RNA Mapping showed generally low percentages of mapped reads but also a very high variation across the bins. Low values are again expected when working with metagenomic and metatranscriptomic data for reasons explained above. Not many conclusions can be drawn here, since DNA Mapping results are necessary to interpret the RNA-mapped reads correctly.
 
 ## Read Counting
 
-After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis. This analysis was only done on the bins that had a contamination level lower than 11% [[10]](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
+After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i.e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis. This analysis was only done on the bins that had a contamination level lower than 11% [[10]](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
 
 ### Parameters used:
 
@@ -279,9 +274,7 @@ After mapping RNA reads to a reference, you might want to know how many reads ma
 
 ### Few Bin result
 
-image 
-
-Additionally, the sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq.
+The sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq.
 
 What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
@@ -305,7 +298,7 @@ Not many interpretations are possible as the bins can't be compared to each othe
 - 7. Prokka (https://github.com/tseemann/prokka#invoking-prokka)
 - 8. Phylophlan (https://github.com/biobakery/phylophlan/wiki)
 - 9. BWA (https://bio-bwa.sourceforge.net/bwa.shtml)
-- 10. HTSeq (https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)
+- 10.HTSeq(https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)
 
 
 
